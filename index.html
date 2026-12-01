@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Bernal Byte 8</title>
+<meta name="description" content="Bernal Byte 8: soluciones digitales para negocios. Tarjetas y stickers NFC, menú digital con reseñas Google, webs, e-commerce, software y apps web.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M14 2H34L46 14V34L34 46H14L2 34V14Z' fill='%230d1b33'/%3E%3Cpath d='M17 11h7.5a6.5 6.5 0 0 1 0 13H17zM17 24h8.5a8 8 0 0 1 0 16H17z' fill='none' stroke='%23e6d3a8' stroke-width='3.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion, sobrio: estudio digital premium que vende a hosteleros y comercios
+   IDEA una tarjeta NFC de lujo: azul marino lacado con estampado en champán; todo se activa "con un toque"
+   PICTURE la tarjeta NFC en 3D que responde al cursor con ondas hacia un móvil; en el servicio, el móvil con la carta y el configurador de precio en vivo
+   COLOUR azul marino #0d1b33 dominante, champán #e6d3a8 de apoyo, jade #2f9e8a como acento de acción
+   TYPE Sora 600/700 + Inter
+   LAYOUT portada: banda marina con título a la izquierda y tarjeta a la derecha, botones de servicio 3x2 debajo; móvil: título, tarjeta, botones en columna */
+:root{color-scheme:light dark;
+--navy:#0d1b33;--navy2:#16294a;--champ:#e6d3a8;--champ2:#b8955a;--jade:#2f9e8a;--jade2:#1f7d6c;
+--bg:light-dark(#f8f4ec,#0a1528);--surf:light-dark(#ffffff,#122340);--ink:light-dark(#0d1b33,#f1e9d8);--mute:light-dark(#53607a,#a9b2c4);--line:light-dark(#e3d9c4,#24385c);--chip:light-dark(#f1e7d2,#1b2f52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:600}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:600}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.navyband{background:var(--navy);color:#f1e9d8;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
+.navyband .mute{color:#b9c3d6}
+.mute{color:var(--mute)}
+/* cabecera */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,5vw,64px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f1e9d8}
+.brand svg{width:42px;height:42px;flex:none}
+.brand b{font:600 17px/1.1 Sora,sans-serif;letter-spacing:.01em;display:block}
+.brand small{font-size:12.5px;color:var(--champ);display:block;margin-top:2px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-size:14.5px;padding:9px 14px;border-radius:999px;color:#dfe5ef;transition:background .2s}
+.nav a:hover{background:#ffffff14}
+.nav a.cta{background:var(--champ);color:var(--navy);font-weight:600}
+.nav a.cta:hover{background:#f3e5c4}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);max-width:34em;margin-top:18px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15.5px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.gold{background:var(--champ);color:var(--navy)}
+.btn.jade{background:var(--jade);color:#fff}
+.btn.jade:hover{background:var(--jade2)}
+.btn.ghost{border-color:#e6d3a866;color:#f1e9d8;background:transparent}
+.btn.line{border-color:var(--line);color:var(--ink);background:var(--surf)}
+.stage{position:relative;height:clamp(280px,32vw,400px);perspective:1100px;display:grid;place-items:center}
+.card{position:relative;width:min(400px,86%);aspect-ratio:1.586;border-radius:20px;background:linear-gradient(135deg,#1d3560 0%,#0d1b33 55%,#08132a 100%);box-shadow:0 30px 60px -20px #000c,inset 0 0 0 1px #e6d3a830;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-14deg));transition:transform .25s ease-out;padding:7% 8%;display:flex;flex-direction:column;justify-content:space-between;color:var(--champ);overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),#ffffff26,transparent 45%);pointer-events:none}
+.card .row{display:flex;justify-content:space-between;align-items:flex-start}
+.card svg.mk{width:48px;height:48px}
+.card .nfc{width:34px;height:34px;opacity:.85}
+.card .nm{font:600 clamp(16px,2vw,21px)/1.15 Sora,sans-serif;color:#f1e9d8}
+.card .tg{font-size:13px;color:var(--champ);margin-top:4px}
+.card .st{letter-spacing:.18em;font-size:15px;color:var(--champ)}
+.ring{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border:1.5px solid #e6d3a8;border-radius:50%;opacity:0;animation:ring 3.2s ease-out infinite;pointer-events:none}
+.ring:nth-child(2){animation-delay:1.05s}.ring:nth-child(3){animation-delay:2.1s}
+@keyframes ring{0%{transform:scale(.6);opacity:.55}100%{transform:scale(3.6);opacity:0}}
+/* servicios */
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sechead p{max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc{position:relative;display:flex;flex-direction:column;gap:12px;text-align:left;padding:24px;border-radius:18px;background:var(--surf);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;text-decoration:none;min-height:200px}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--champ) 38%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.svc:hover{transform:translateY(-4px);border-color:var(--champ2);box-shadow:0 18px 40px -24px #0d1b3399}
+.svc:hover::before{opacity:1}
+.svc:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--navy);display:grid;place-items:center;position:relative}
+.svc .ic svg{width:26px;height:26px}
+.svc h3,.svc p,.svc .ft{position:relative}
+.svc p{color:var(--mute);font-size:15px}
+.svc .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--chip);font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.chip.on{background:var(--jade);color:#fff}
+.svc.star{background:var(--navy);color:#f1e9d8;border-color:var(--navy)}
+.svc.star p{color:#c3cbda}
+.svc.star .ic{background:var(--champ)}
+.svc .arr{transition:transform .25s}
+.svc:hover .arr{transform:translateX(4px)}
+.svc .more{display:none;color:var(--mute);font-size:14.5px;position:relative}
+.svc.open .more{display:block}
+/* bandas inferiores */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.trio div{border-top:1px solid var(--line);padding-top:16px}
+.trio p{color:var(--mute);margin-top:6px}
+footer{background:var(--navy);color:#c3cbda;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer b{color:#f1e9d8}
+/* página de servicio */
+.back{display:inline-flex;gap:8px;align-items:center;color:var(--champ);text-decoration:none;font-size:15px;margin-bottom:18px}
+.mhero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--jade) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.phone{height:clamp(320px,36vw,440px)}
+.phone svg{width:100%;height:100%}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:18px;background:var(--surf);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+.plan:hover{transform:translateY(-3px)}
+.plan.sel{border-color:var(--jade);box-shadow:0 0 0 2px var(--jade)}
+.plan .pr{font:700 clamp(36px,3.4vw,44px)/1 Sora,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.plan .pr small{font:500 15px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.plan .q{font-size:15px;color:var(--mute)}
+.plan .q b{color:var(--jade)}
+.plan ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.plan .badge{position:absolute;top:-12px;left:24px;background:var(--champ);color:var(--navy);font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px}
+.cfg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.opt:last-child{border-bottom:0}
+.opt small{display:block;color:var(--mute);font-size:13.5px}
+.opt .p{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.step button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font:600 20px Inter;cursor:pointer}
+.step button:hover{background:var(--chip)}
+.step output{min-width:2.2em;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .2s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.sw input:checked+span{background:var(--jade)}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:3px solid var(--champ2);outline-offset:2px}
+.seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--ink);font:600 14px Inter;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button.on{background:var(--navy);color:#f1e9d8}
+.sum{position:sticky;top:16px;background:var(--navy);color:#f1e9d8;border-radius:18px;padding:clamp(20px,2.4vw,30px)}
+.sum h3{color:var(--champ)}
+.sum .big{font:700 clamp(40px,4.4vw,56px)/1 Sora,sans-serif;letter-spacing:-.03em;margin:10px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum .ln{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff1c;font-size:15px}
+.sum .ln span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .acts{display:grid;gap:10px;margin-top:20px}
+.sum .acts .btn{justify-content:center}
+.sum .note{font-size:13.5px;color:#b9c3d6;margin-top:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--champ);font:600 19px Sora,sans-serif}
+.steps p{color:var(--mute);margin-top:4px}
+.steps .t{font-size:14px;font-weight:600;color:var(--jade);white-space:nowrap;padding-top:4px}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.pays div{padding:20px;border-radius:16px;background:var(--chip)}
+.pays p{color:var(--mute);font-size:15px;margin-top:6px}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:16.5px}
+details p{color:var(--mute);margin-top:8px;max-width:62em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sample{font-size:13px;color:var(--mute);margin-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--jade);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s,opacity .3s;z-index:9;opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.view[hidden]{display:none!important}
+@media (max-width:900px){.hero,.mhero{grid-template-columns:minmax(0,1fr)}.cfg{grid-template-columns:minmax(0,1fr)}.sum{position:static}.plans{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trio,.pays,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.svc{min-height:0}.nav a:not(.cta){display:none}.steps li{grid-template-columns:52px minmax(0,1fr)}.steps li::before{width:40px;height:40px}.steps .t{grid-column:2;padding:0}.stage{height:240px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48"><path d="M14 2H34L46 14V34L34 46H14L2 34V14Z" fill="#0d1b33" stroke="#e6d3a8" stroke-width="1.5"/><path d="M17 11h7.5a6.5 6.5 0 0 1 0 13H17zM17 24h8.5a8 8 0 0 1 0 16H17z" fill="none" stroke="#e6d3a8" stroke-width="3.2" stroke-linejoin="round"/><circle cx="35" cy="11" r="1.6" fill="#2f9e8a"/></symbol>
+  <symbol id="nfc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 7a7 7 0 0 1 0 10"/><path d="M11.5 4.5a11 11 0 0 1 0 15"/><path d="M15 2a15 15 0 0 1 0 20"/><circle cx="4.5" cy="12" r="1.6" fill="currentColor"/></g></symbol>
+</svg>
+
+<!-- ===================== PORTADA ===================== -->
+<main id="home" class="view">
+  <section class="band navyband">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="#"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Bernal Byte 8</b><small>Soluciones digitales para negocios</small></span></a>
+        <nav class="nav"><a href="#servicios">Servicios</a><a href="#menu-digital">Menú digital</a><a class="cta wa" href="#">WhatsApp</a></nav>
+      </header>
+      <div class="hero">
+        <div>
+          <h1>Tu negocio, a un toque del cliente.</h1>
+          <p class="lead mute">Tarjetas NFC que consiguen reseñas en Google, cartas digitales, webs y software a medida. Diseño cuidado, pago único sin cuotas, IVA incluido y trato directo conmigo.</p>
+          <div class="acts"><a class="btn gold" href="#menu-digital">Ver menú digital con reseña</a><a class="btn ghost" href="#servicios">Todos los servicios</a></div>
+        </div>
+        <div class="stage" id="stage">
+          <i class="ring"></i><i class="ring"></i><i class="ring"></i>
+          <div class="card" id="card">
+            <div class="row"><svg class="mk" aria-hidden="true"><use href="#logo"/></svg><svg class="nfc" aria-hidden="true"><use href="#nfc"/></svg></div>
+            <div><div class="st">★★★★★</div><div class="nm">Acerca tu móvil y valóranos</div><div class="tg">Reseña en Google en 5 segundos</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="servicios">
+    <div class="wrap">
+      <div class="sechead"><h2>Elige qué necesita tu negocio</h2><p class="mute">Empieza por el menú digital con reseña, ya disponible. El resto de servicios se abre muy pronto: puedes pedir presupuesto hoy.</p></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap trio">
+      <div><h3>Pago único, sin cuotas</h3><p>Pagas una vez y es tuyo. Sin mensualidades ni permanencia, IVA incluido y con factura.</p></div>
+      <div><h3>Listo en días, no en meses</h3><p>Un menú digital con sus tarjetas NFC está funcionando en 3 a 5 días laborables.</p></div>
+      <div><h3>Un solo contacto</h3><p>Hablas siempre con la misma persona, por WhatsApp, que es como trabaja la hostelería.</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== MENÚ DIGITAL CON RESEÑA ===================== -->
+<main id="menu-digital" class="view" hidden>
+  <section class="band navyband">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="#"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Bernal Byte 8</b><small>Soluciones digitales para negocios</small></span></a>
+        <nav class="nav"><a href="#planes">Planes</a><a href="#contratar">Cómo contratar</a><a class="cta wa" href="#">WhatsApp</a></nav>
+      </header>
+      <a class="back" href="#">← Todos los servicios</a>
+      <div class="mhero">
+        <div>
+          <h1>Menú digital con reseña Google</h1>
+          <p class="lead mute" style="font-size:18px;margin-top:16px;max-width:34em">Tus clientes acercan el móvil al sticker de la mesa y ven la carta al instante. Al pagar, la tarjeta del mostrador les lleva directos a dejarte 5 estrellas.</p>
+          <ul class="ticks">
+            <li>Carta con fotos, precios y los 14 alérgenos que exige la normativa europea</li>
+            <li>Cambias un precio o un plato del día y se actualiza en todas las mesas</li>
+            <li>NFC y QR en cada pieza: funciona con cualquier móvil</li>
+          </ul>
+          <div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn gold" href="#planes">Ver precios</a><a class="btn ghost" href="#contratar">Cómo se contrata</a></div>
+        </div>
+        <div class="phone" aria-label="Móvil mostrando una carta digital junto a un sticker NFC de mesa">
+          <svg viewBox="0 0 360 440" preserveAspectRatio="xMidYMid meet">
+            <defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3560"/><stop offset="1" stop-color="#08132a"/></linearGradient></defs>
+            <ellipse cx="180" cy="424" rx="150" ry="10" fill="#000" opacity=".25"/>
+            <!-- sticker de mesa -->
+            <g transform="translate(20 250)">
+              <rect width="130" height="164" rx="14" fill="#e6d3a8"/>
+              <rect x="8" y="8" width="114" height="148" rx="9" fill="url(#gs)"/>
+              <use href="#logo" x="47" y="22" width="36" height="36"/>
+              <text x="65" y="84" fill="#f1e9d8" font-family="Sora,sans-serif" font-size="12" font-weight="600" text-anchor="middle">Carta digital</text>
+              <text x="65" y="101" fill="#e6d3a8" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Acerca tu móvil</text>
+              <g color="#e6d3a8"><use href="#nfc" x="50" y="112" width="30" height="30"/></g>
+            </g>
+            <!-- móvil -->
+            <g transform="translate(150 16)">
+              <rect width="192" height="396" rx="30" fill="#0b0f18"/>
+              <rect x="8" y="8" width="176" height="380" rx="23" fill="#fbf8f2"/>
+              <rect x="70" y="16" width="52" height="14" rx="7" fill="#0b0f18"/>
+              <rect x="8" y="8" width="176" height="96" rx="23" fill="#0d1b33"/><rect x="8" y="80" width="176" height="24" fill="#0d1b33"/>
+              <text x="24" y="62" fill="#f1e9d8" font-family="Sora,sans-serif" font-size="16" font-weight="600">Casa Lucía</text>
+              <text x="24" y="82" fill="#e6d3a8" font-family="Inter,sans-serif" font-size="10">★ 4,8 · 312 reseñas</text>
+              <g font-family="Inter,sans-serif">
+                <rect x="20" y="116" width="44" height="20" rx="10" fill="#0d1b33"/><text x="42" y="130" fill="#fff" font-size="9.5" text-anchor="middle">Tapas</text>
+                <rect x="70" y="116" width="52" height="20" rx="10" fill="#efe5d1"/><text x="96" y="130" fill="#0d1b33" font-size="9.5" text-anchor="middle">Raciones</text>
+                <rect x="128" y="116" width="44" height="20" rx="10" fill="#efe5d1"/><text x="150" y="130" fill="#0d1b33" font-size="9.5" text-anchor="middle">Vinos</text>
+              </g>
+              <g id="dishes" font-family="Inter,sans-serif"></g>
+              <rect x="20" y="334" width="152" height="38" rx="19" fill="#2f9e8a"/>
+              <text x="96" y="357" fill="#fff" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">★ Valóranos en Google</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="planes">
+    <div class="wrap">
+      <div class="sechead"><h2>Pagas una vez. Es tuyo para siempre.</h2><p class="mute">Sin cuotas mensuales ni permanencia. El precio incluye el diseño de la carta, las piezas NFC grabadas y el alojamiento de la carta sin fecha de caducidad. Precios de lanzamiento con IVA incluido.</p></div>
+      <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" id="config">
+    <div class="wrap">
+      <div class="sechead"><h2>Calcula tu presupuesto</h2><p class="mute">Ajusta piezas y extras. El total se actualiza al momento y puedes enviármelo tal cual por WhatsApp.</p></div>
+      <div class="cfg">
+        <div class="panel">
+          <div id="extras"></div>
+        </div>
+        <aside class="sum" aria-live="polite">
+          <h3 id="sPlan">Plan Pro</h3>
+          <div class="big" id="sInit">0 €</div>
+          <div class="mute" style="color:#b9c3d6">pago único, IVA incluido</div>
+          <div id="sLines" style="margin-top:14px"></div>
+          <div class="acts"><a class="btn jade" id="sWa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a><button class="btn ghost" id="sCopy" type="button">Copiar pedido</button></div>
+          <p class="note" id="sNote"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contratar" style="background:var(--surf)">
+    <div class="wrap two">
+      <div>
+        <h2>Cómo contratar, paso a paso</h2>
+        <p class="mute" style="margin-top:12px">De tu primer mensaje a las mesas funcionando en 3 a 5 días laborables.</p>
+        <div class="pays">
+          <div><h3>Bizum</h3><p>Al número de WhatsApp. Ideal para la señal.</p></div>
+          <div><h3>Transferencia</h3><p>Te paso el IBAN junto a la factura proforma.</p></div>
+          <div><h3>En mano</h3><p>Si te lo entrego en persona, pagas el resto en efectivo o Bizum.</p></div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Elige plan y extras</h3><p>Usa la calculadora y pulsa «Pedir por WhatsApp». Me llega tu pedido completo.</p></div><span class="t">Hoy</span></li>
+        <li><div><h3>Envíame tu material</h3><p>Foto o PDF de la carta, logo, colores y el enlace de tu ficha de Google Business. Si no la tienes, la creamos juntos.</p></div><span class="t">Día 1</span></li>
+        <li><div><h3>Paga la señal del 50%</h3><p>Por Bizum o transferencia. Te envío factura proforma con el IVA desglosado. Pedidos de menos de 100 € se pagan completos.</p></div><span class="t">Día 1</span></li>
+        <li><div><h3>Revisa tu carta digital</h3><p>Te mando el enlace de prueba. Corregimos platos, precios y alérgenos hasta que esté perfecta.</p></div><span class="t">Día 2–3</span></li>
+        <li><div><h3>Grabación y entrega</h3><p>Grabo cada sticker y tarjeta NFC, los pruebo con iPhone y Android y te los entrego o envío.</p></div><span class="t">Día 3–5</span></li>
+        <li><div><h3>Pago final y listo</h3><p>Abonas el resto a la entrega y recibes la factura. No vuelves a pagar nada más.</p></div><span class="t">Entrega</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 style="margin-bottom:12px">Preguntas frecuentes</h2>
+      <details open><summary>¿Necesitan mis clientes instalar una app?</summary><p>No. El NFC funciona en todos los iPhone desde el XS y en casi todos los Android. Cada pieza lleva también un QR para cualquier móvil.</p></details>
+      <details><summary>¿De verdad no hay cuotas?</summary><p>De verdad. Pagas una vez y la carta, los stickers y las tarjetas son tuyos. La carta sigue online sin pagar nada más. Si pasado tu periodo de cambios gratis quieres actualizar algo, cada cambio cuesta 9 €.</p></details>
+      <details><summary>¿Puedo cambiar la carta yo mismo?</summary><p>Me envías los cambios por WhatsApp y los publico en menos de 24 horas laborables, gratis durante 3, 6 o 12 meses según tu plan. En el plan Premium tienes además un panel para editar tú mismo precios y platos del día.</p></details>
+      <details><summary>¿Es legal pedir reseñas con una tarjeta?</summary><p>Sí, siempre que no ofrezcas nada a cambio de la reseña ni pidas solo las positivas. La tarjeta lleva a tu ficha de Google y el cliente opina libremente.</p></details>
+      <details><summary>¿Hacéis envíos a toda España?</summary><p>Sí. El envío cuesta 3,90 € y es gratis a partir de 99 €. Península en 24–48 h; Baleares y Canarias, consultar.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="brand" href="#"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Bernal Byte 8</b><small>Soluciones digitales para negocios</small></span></a>
+    <div>WhatsApp <b id="phoneTxt">+34 614 714 812</b> · <a href="mailto:nfc.card.bar@gmail.com" style="color:#f1e9d8">nfc.card.bar@gmail.com</a> · España · Pago único, IVA (21 %) incluido</div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// ====== DATOS QUE PUEDES EDITAR ======
+const WHATSAPP = "34614714812";          // tu número con prefijo 34, sin espacios ni +
+const IVA = 0.21;
+
+const SERVICES = [
+  {id:"menu-digital", t:"Menú digital con reseña", d:"Carta digital en cada mesa con NFC y QR, y tarjeta de reseñas Google. Desde 59 €, pago único.", live:true,
+   ic:'<path d="M5 3h10l4 4v14H5z" fill="none" stroke="#0d1b33" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 14h8M8 18h5" stroke="#0d1b33" stroke-width="1.8" stroke-linecap="round"/>'},
+  {t:"Tarjetas y stickers NFC", d:"Tarjetas de visita y stickers que abren tu web, Instagram, WhatsApp o reseñas.", more:"Tarjeta de visita NFC personalizada, stickers para mostrador y escaparate, placas de reseña Google.",
+   ic:'<rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="#e6d3a8" stroke-width="1.8"/><path d="M14 10a3 3 0 0 1 0 4M16.5 8.5a6 6 0 0 1 0 7" fill="none" stroke="#e6d3a8" stroke-width="1.6" stroke-linecap="round"/>'},
+  {t:"Páginas web", d:"Webs rápidas y elegantes que explican lo que haces y traen clientes.", more:"Web corporativa de una o varias páginas, dominio propio, SEO local y formulario de contacto.",
+   ic:'<rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="#e6d3a8" stroke-width="1.8"/><path d="M3 9h18" stroke="#e6d3a8" stroke-width="1.8"/><circle cx="6.5" cy="6.5" r=".9" fill="#e6d3a8"/>'},
+  {t:"E-commerce", d:"Tienda online con pagos, envíos y stock, lista para vender.", more:"Catálogo, pasarela de pago con tarjeta y Bizum, gestión de pedidos y envíos.",
+   ic:'<path d="M4 5h2l2 11h10l2-8H7" fill="none" stroke="#e6d3a8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9.5" cy="19.5" r="1.4" fill="#e6d3a8"/><circle cx="16.5" cy="19.5" r="1.4" fill="#e6d3a8"/>'},
+  {t:"Software a medida", d:"Herramientas internas que ahorran horas: reservas, inventario, facturación.", more:"Analizamos cómo trabajas y automatizamos lo repetitivo con un programa hecho para ti.",
+   ic:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="#e6d3a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {t:"Apps web", d:"Aplicaciones que se usan desde el navegador o se instalan en el móvil.", more:"Fidelización, pedidos, citas o paneles de gestión, sin pasar por las tiendas de apps.",
+   ic:'<rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="#e6d3a8" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="#e6d3a8" stroke-width="1.8" stroke-linecap="round"/>'}
+];
+
+const PLANS = [
+  {id:"basico", n:"Básico", setup:59, was:89, inc:{stk:2,card:1,stand:0},
+   f:["Carta digital hasta 40 productos","1 idioma, con alérgenos","2 stickers NFC de mesa + QR","1 tarjeta NFC de reseñas Google","Cambios gratis durante 3 meses"]},
+  {id:"pro", n:"Pro", setup:99, was:149, top:true, inc:{stk:6,card:1,stand:0},
+   f:["Hasta 120 productos con fotos","2 idiomas (español + inglés)","6 stickers NFC de mesa + QR","1 tarjeta NFC de reseñas Google","Cambios gratis durante 6 meses"]},
+  {id:"premium", n:"Premium", setup:169, was:249, inc:{stk:0,card:2,stand:12},
+   f:["Productos ilimitados, 4 idiomas","12 soportes de metacrilato NFC + QR","2 tarjetas NFC de reseñas","Panel para editar tú los platos del día","Cambios gratis durante 12 meses"]}
+];
+
+const EXTRAS = [
+  {id:"stk",  n:"Sticker NFC de mesa extra", s:"Resistente al agua, con QR de respaldo", p:5, max:60},
+  {id:"stand",n:"Soporte de metacrilato NFC + QR", s:"Para mesa o barra, con tu logo", p:15, max:40},
+  {id:"card", n:"Tarjeta NFC de reseñas extra", s:"PVC mate con impresión a dos caras", p:12, max:20},
+  {id:"metal",n:"Tarjeta NFC metálica", s:"Acero negro o dorado grabado con láser", p:39, max:10},
+  {id:"lang", n:"Idioma adicional en la carta", s:"Francés, alemán, italiano, catalán…", p:19, max:6},
+  {id:"foto", n:"Sesión de fotos de platos", s:"Hasta 25 platos en tu local", p:89, max:1, sw:true}
+];
+const SHIP = 3.90, FREE = 99;
+// ====================================
+
+const $ = s => document.querySelector(s);
+const eur = v => v.toLocaleString("es-ES",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}) + " €";
+let st = {plan:"pro", q:{stk:0,stand:0,card:0,metal:0,lang:0,foto:0}};
+
+// enlaces de WhatsApp
+const waLink = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("a.wa").forEach(a => {a.href = waLink("Hola, vengo de la web de Bernal Byte 8 y quiero información."); a.target="_blank"; a.rel="noopener"});
+$("#phoneTxt").textContent = "+" + WHATSAPP.replace(/^(\d{2})(\d{3})(\d{3})(\d{3})$/,"$1 $2 $3 $4");
+
+// portada: botones de servicio
+$("#grid").innerHTML = SERVICES.map((s,i) => {
+  const tag = s.live ? "a" : "button";
+  const attr = s.live ? `href="#${s.id}"` : `type="button" aria-expanded="false"`;
+  return `<${tag} class="svc${s.live?" star":""}" ${attr}>
+    <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${s.ic}</svg></span>
+    <h3>${s.t}</h3><p>${s.d}</p>${s.more?`<span class="more">${s.more}</span>`:""}
+    <span class="ft"><span class="chip${s.live?" on":""}">${s.live?"Disponible":"Próximamente"}</span><span class="arr">${s.live?"Ver precios →":"Más info +"}</span></span></${tag}>`;
+}).join("");
+document.querySelectorAll(".svc").forEach(el => {
+  el.addEventListener("pointermove", e => {const r = el.getBoundingClientRect(); el.style.setProperty("--mx", e.clientX-r.left+"px"); el.style.setProperty("--my", e.clientY-r.top+"px")});
+  if (el.tagName === "BUTTON") el.addEventListener("click", () => {
+    const o = el.classList.toggle("open"); el.setAttribute("aria-expanded", o);
+    el.querySelector(".arr").textContent = o ? "Pedir presupuesto" : "Más info +";
+    if (!o) return;
+    const a = el.querySelector(".arr"); a.style.cursor="pointer";
+    a.onclick = ev => {ev.stopPropagation(); location.href = waLink("Hola, me interesa el servicio de " + el.querySelector("h3").textContent + ". ¿Me pasas presupuesto?")};
+  });
+});
+
+// tarjeta 3D que sigue al cursor
+const stage = $("#stage"), card = $("#card");
+stage.addEventListener("pointermove", e => {
+  const r = stage.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+  card.style.setProperty("--ry", x*28+"deg"); card.style.setProperty("--rx", -y*22+"deg");
+  card.style.setProperty("--gx", (x+.5)*100+"%"); card.style.setProperty("--gy", (y+.5)*100+"%");
+});
+stage.addEventListener("pointerleave", () => {card.style.removeProperty("--ry"); card.style.removeProperty("--rx")});
+
+// móvil de ejemplo: platos
+const DISH = [["Croquetas","8,50 €"],["Bravas","6,00 €"],["Pulpo","16,90 €"],["Tortilla","7,50 €"]];
+$("#dishes").innerHTML = DISH.map((d,i) => {const y = 150+i*44; return `<rect x="20" y="${y}" width="34" height="34" rx="8" fill="${["#e6d3a8","#d8c191","#c9ad7a","#e6d3a8"][i]}"/><text x="62" y="${y+15}" fill="#0d1b33" font-size="11" font-weight="600">${d[0]}</text><text x="62" y="${y+29}" fill="#6b7489" font-size="9.5">Alérgenos: ${["G, L, H","—","Mo","H"][i]}</text><text x="172" y="${y+15}" fill="#0d1b33" font-size="11" font-weight="600" text-anchor="end">${d[1]}</text>`}).join("");
+
+// planes
+const drawPlans = () => {
+  $("#plans").innerHTML = PLANS.map(p => `<div class="plan${p.id===st.plan?" sel":""}" data-p="${p.id}" role="radio" tabindex="0" aria-checked="${p.id===st.plan}">
+    ${p.top?'<span class="badge">El más elegido</span>':""}
+    <h3>${p.n}</h3><div class="pr">${eur(p.setup)} <small>pago único</small></div>
+    <div class="q"><s>${eur(p.was)}</s> · <b>Sin cuotas, para siempre</b></div>
+    <ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <span class="btn ${p.id===st.plan?"jade":"line"}" style="justify-content:center;margin-top:auto">${p.id===st.plan?"Seleccionado":"Elegir "+p.n}</span></div>`).join("");
+  document.querySelectorAll(".plan").forEach(el => {
+    const pick = () => {st.plan = el.dataset.p; drawPlans(); calc()};
+    el.onclick = pick; el.onkeydown = e => {if (e.key==="Enter"||e.key===" ") {e.preventDefault(); pick()}};
+  });
+};
+
+// extras
+$("#extras").innerHTML = EXTRAS.map(x => `<div class="opt"><div><b>${x.n}</b><small>${x.s} · <span class="p">${eur(x.p)}${x.sw?"":" / ud"}</span></small></div>
+  ${x.sw ? `<label class="sw"><input type="checkbox" id="x-${x.id}" aria-label="${x.n}"><span></span></label>`
+         : `<div class="step"><button type="button" data-x="${x.id}" data-d="-1" aria-label="Quitar">−</button><output id="x-${x.id}">0</output><button type="button" data-x="${x.id}" data-d="1" aria-label="Añadir">+</button></div>`}</div>`).join("");
+document.querySelectorAll(".step button").forEach(b => b.onclick = () => {
+  const x = EXTRAS.find(e => e.id===b.dataset.x); st.q[x.id] = Math.max(0, Math.min(x.max, st.q[x.id] + +b.dataset.d));
+  $("#x-"+x.id).textContent = st.q[x.id]; calc();
+});
+$("#x-foto").onchange = e => {st.q.foto = e.target.checked ? 1 : 0; calc()};
+
+let shown = 0, order = "";
+const anim = to => {
+  const el = $("#sInit"), from = shown, t0 = performance.now(); shown = to;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {el.textContent = eur(to); return}
+  const tick = t => {const k = Math.min(1,(t-t0)/450), v = from+(to-from)*(1-(1-k)**3); el.textContent = eur(Math.round(v*100)/100); if (k<1) requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+};
+const calc = () => {
+  const p = PLANS.find(x => x.id===st.plan);
+  const ex = EXTRAS.filter(x => st.q[x.id]>0).map(x => ({n:x.n, q:st.q[x.id], v:x.p*st.q[x.id], sw:x.sw}));
+  const sub = p.setup + ex.reduce((a,x)=>a+x.v,0);
+  const ship = sub >= FREE ? 0 : SHIP;
+  const init = Math.round((sub+ship)*100)/100;
+  const save = Math.round((p.was - p.setup)*100)/100;
+  const dep = init < 100 ? init : Math.round(init*50)/100;
+  const inc = [p.inc.stk&&`${p.inc.stk} stickers de mesa`, p.inc.stand&&`${p.inc.stand} soportes`, p.inc.card&&`${p.inc.card} tarjeta${p.inc.card>1?"s":""} de reseñas`].filter(Boolean).join(", ");
+  $("#sPlan").textContent = "Plan " + p.n;
+  anim(init);
+  const L = [["Plan " + p.n + " (pago único)", eur(p.setup)], ...ex.map(x => [x.sw ? x.n : `${x.n} × ${x.q}`, eur(x.v)]), ["Envío", ship ? eur(ship) : "Gratis"],
+             ["Cuotas mensuales", "0 €"], ["Ahorro de lanzamiento", "−" + eur(save)], ["IVA incluido en el pago inicial", eur(Math.round((init - init/(1+IVA))*100)/100)]];
+  $("#sLines").innerHTML = L.map(r => `<div class="ln"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
+  $("#sNote").textContent = `Incluye ${inc}. ` + (init < 100 ? `Se paga completo al confirmar: ${eur(dep)}.` : `Señal hoy: ${eur(dep)}. Resto a la entrega. Sin cuotas.`);
+  order = [`Hola, quiero contratar el Menú digital con reseña.`, `Plan: ${p.n} (${eur(p.setup)}, pago único)`, ...ex.map(x => `- ${x.sw ? x.n : x.n+" × "+x.q}: ${eur(x.v)}`),
+           `Envío: ${ship ? eur(ship) : "gratis"}`, `Pago inicial: ${eur(init)} (IVA incl.)`, `Nombre del negocio: `, `Ciudad: `].join("\n");
+  $("#sWa").href = waLink(order);
+};
+const toast = m => {const t = $("#toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200)};
+$("#sCopy").onclick = async () => {try {await navigator.clipboard.writeText(order); toast("Pedido copiado")} catch(e) {toast("No se pudo copiar")}};
+
+// rutas: portada y página de servicio
+const route = () => {
+  const h = location.hash.slice(1), svc = h === "menu-digital" || ["planes","config","contratar"].includes(h);
+  const go = () => {
+    $("#home").hidden = svc; $("#menu-digital").hidden = !svc;
+    if (h && h !== "menu-digital") {const t = document.getElementById(h); if (t) t.scrollIntoView()} else scrollTo(0,0);
+  };
+  const changing = $("#home").hidden !== svc;
+  if (changing && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(go); else go();
+};
+addEventListener("hashchange", route);
+drawPlans(); calc(); route();
+}
+</script>
+</body>
+</html>
